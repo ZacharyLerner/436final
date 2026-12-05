@@ -11,3 +11,4 @@
 9. `09_profile_other_followed.png`: Another user's profile after clicking Follow (`INSERT INTO FOLLOWS`); the button becomes Unfollow.
 10. `10_new_user_duplicate_error.png`: Creating a user whose username already exists: the database's UNIQUE constraint rejects it and the app shows the error.
 11. `11_stats.png`: Stats page (top): live results of the views and the analysis queries; further down it shows the subquery with HAVING, genre ratings and the LEFT JOIN per platform.
+12. `12_people.png`: People page: every user with their activity counts (view `user_stats_v`), who follows you, and a Follow/Unfollow button on each row (`INSERT INTO FOLLOWS` / `DELETE FROM FOLLOWS`).
