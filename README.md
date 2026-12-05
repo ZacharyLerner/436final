@@ -1,6 +1,6 @@
 # A Social Platform for Game Reviews
 
-CSC 436 Database Systems semester project by Zachary Lerner, John Cullinane and Ryan Pandolfini.
+CSC 436 Database Systems semester project, Group 6 (G6): Zachary Lerner, John Cullinane and Ryan Pandolfini.
 
 `GAME_SERVICE` is a MySQL database for a game-review social network: users review games, follow
 each other, see a feed of reviews from the people they follow, and unlock game achievements.
