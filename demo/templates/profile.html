@@ -57,12 +57,12 @@
 </div>
 
 <div class="box">
-  <h2>Achievements ({{ unlocks|length }})</h2>
+  <h2 id="achievements">Achievements ({{ unlocks|length }})</h2>
   <ul class="plain">
   {% for a in unlocks %}
     <li class="row">
       <span>✓ <strong>{{ a.name }}</strong><br><span class="muted">in</span> <a href="/game/{{ a.game_id }}">{{ a.title }}</a></span>
-      {% if is_me %}<form class="inline" method="post" action="/achievement/{{ a.achievement_id }}/relock"><button class="plain small">Re-lock</button></form>{% endif %}
+      {% if is_me %}<form class="inline" method="post" action="/achievement/{{ a.achievement_id }}/relock"><input type="hidden" name="anchor" value="achievements"><button class="plain small">Re-lock</button></form>{% endif %}
     </li>
   {% else %}<li class="muted">No achievements unlocked yet. Unlock them from a game's page.</li>{% endfor %}
   </ul>

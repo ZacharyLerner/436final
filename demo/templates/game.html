@@ -47,10 +47,11 @@
   {% if g.me and achievements %}<p class="muted">{{ g.me.username }} has unlocked {{ done }} of {{ achievements|length }}.</p>{% endif %}
   <ul class="plain">
   {% for a in achievements %}
-    <li class="row">
+    <li class="row" id="ach-{{ a.achievement_id }}">
       <span>{% if a.unlocked %}<span aria-label="unlocked">✓</span> {% endif %}<strong>{{ a.name }}</strong>{% if a.description %}<br><span class="muted">{{ a.description }}</span>{% endif %}</span>
       {% if g.me %}
         <form class="inline" method="post" action="/achievement/{{ a.achievement_id }}/{{ 'relock' if a.unlocked else 'unlock' }}">
+          <input type="hidden" name="anchor" value="ach-{{ a.achievement_id }}">
           <button {% if a.unlocked %}class="plain"{% endif %}>{{ 'Re-lock' if a.unlocked else 'Unlock' }}</button>
         </form>
       {% endif %}

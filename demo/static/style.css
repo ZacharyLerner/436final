@@ -63,3 +63,4 @@ details.compose > form { border: 1px solid #ccc; border-radius: 4px; padding: 16
 details.compose .when-open, details.compose[open] .when-closed { display: none; }
 details.compose[open] .when-open { display: inline; }
 details.compose > form > p:first-child { margin-top: 0; }
+li[id], h2[id] { scroll-margin-top: 16px; }

@@ -51,7 +51,10 @@ def write(sql, args=(), ok=None):
 
 
 def back(default='/'):
-    return redirect(request.form.get('next') or request.referrer or default)
+    url = request.form.get('next') or request.referrer or default
+    if request.form.get('anchor'):  # come back scrolled to the item that was clicked, not the page top
+        url = url.split('#')[0] + '#' + request.form['anchor']
+    return redirect(url)
 
 
 @app.before_request
