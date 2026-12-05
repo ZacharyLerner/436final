@@ -5026,6 +5026,12 @@ SELECT a.achievement_id, a.name, g.game_id, g.title FROM UNLOCKS un
 JOIN ACHIEVEMENT a ON a.achievement_id = un.achievement_id
 JOIN GAME g ON g.game_id = a.game_id WHERE un.user_id = 2 ORDER BY g.title, a.name;
 
+-- People page: every user, whether user 1 follows them, and whether they follow user 1
+SELECT s.*,
+       EXISTS(SELECT 1 FROM FOLLOWS f WHERE f.user_id_1 = 1 AND f.user_id_2 = s.user_id) AS i_follow,
+       EXISTS(SELECT 1 FROM FOLLOWS f WHERE f.user_id_1 = s.user_id AND f.user_id_2 = 1) AS follows_me
+FROM user_stats_v s ORDER BY s.username;
+
 START TRANSACTION;
 
 -- New user (sign-up)

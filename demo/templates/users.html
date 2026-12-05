@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}People{% endblock %}
+{% block body %}
+<h1>People</h1>
+<p class="muted">Everyone on PlayLog. Follow someone to see their reviews in your feed.</p>
+<div class="box">
+  <ul class="plain">
+  {% for p in people %}
+    <li class="row" id="user-{{ p.user_id }}">
+      <span>
+        <a href="/user/{{ p.user_id }}"><strong>{{ p.username }}</strong></a>
+        {% if g.me and p.user_id == g.me.user_id %}<span class="muted">(you)</span>
+        {% elif p.follows_me %}<span class="muted">follows you</span>{% endif %}<br>
+        <span class="muted">{{ p.num_reviews }} reviews · {{ p.num_followers }} followers · {{ p.num_unlocks }} achievements</span>
+      </span>
+      {% if g.me and p.user_id != g.me.user_id %}
+        <form class="inline" method="post" action="/user/{{ p.user_id }}/{{ 'unfollow' if p.i_follow else 'follow' }}">
+          <input type="hidden" name="anchor" value="user-{{ p.user_id }}">
+          <button {% if p.i_follow %}class="plain"{% endif %}>{{ 'Unfollow' if p.i_follow else 'Follow' }}</button>
+        </form>
+      {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+</div>
+{% endblock %}

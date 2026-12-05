@@ -209,6 +209,16 @@ def profile(uid):
                   'JOIN GAME g ON g.game_id = a.game_id WHERE un.user_id = %s ORDER BY g.title, a.name', (uid,)))
 
 
+@app.get('/users')
+def users():
+    me = g.me['user_id'] if g.me else None
+    return render_template('users.html', people=q(
+        'SELECT s.*, '
+        'EXISTS(SELECT 1 FROM FOLLOWS f WHERE f.user_id_1 = %s AND f.user_id_2 = s.user_id) AS i_follow, '
+        'EXISTS(SELECT 1 FROM FOLLOWS f WHERE f.user_id_1 = s.user_id AND f.user_id_2 = %s) AS follows_me '
+        'FROM user_stats_v s ORDER BY s.username', (me, me)))
+
+
 @app.post('/user/<int:uid>/follow')
 def follow(uid):
     write('INSERT INTO FOLLOWS (user_id_1, user_id_2) VALUES (%s, %s)', (g.me['user_id'], uid), 'Followed.')

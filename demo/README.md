@@ -45,6 +45,7 @@ On Windows use `python` and `pip` instead of `python3` and `pip3`, and `copy` in
 | Feed | Reviews by the users you follow, newest first; "Post a review" with game search | SELECT from view `feed_v`; INSERT `REVIEW` |
 | Games | Search by title (with suggestions), filter by genre and platform | SELECT from view `game_rating_v` |
 | Game | Details, reviews, write/edit/delete your review, unlock/re-lock achievements | INSERT/UPDATE/DELETE `REVIEW`, INSERT/DELETE `UNLOCKS` |
+| People | Every user with their activity and a Follow/Unfollow button | SELECT from view `user_stats_v`; INSERT/DELETE `FOLLOWS` |
 | Profile | Reviews, followers, following, achievements; follow/unfollow; change email; delete account | INSERT/DELETE `FOLLOWS`, UPDATE/DELETE `USER` |
 | New user | Create a user | INSERT `USER` |
 | Stats | Views and analysis queries | SELECT |
@@ -83,13 +84,13 @@ Ids used below: pixelpanda = 1, speedrun_sam = 4, Portal 2 = game 3.
 6. **Delete the review.** Click **Delete review** and confirm. Rerun the query from step 2: the
    row is gone.
 
-7. **Follow someone.** Open speedrun_sam's profile (`/user/4`) and click **Follow**. Back on the
+7. **Follow someone.** Open **People** and click **Follow** next to speedrun_sam. Back on the
    **Feed**, their reviews appear and the count says 5 people.
 
        SELECT * FROM FOLLOWS WHERE user_id_1 = 1;
        SELECT * FROM feed_v WHERE follower_id = 1 ORDER BY review_date DESC;
 
-   Click **Unfollow** to put the data back.
+   Click **Unfollow** on the People page to put the data back.
 
 8. **Constraints.** In **New user**, try the username `pixelpanda`: the database rejects it
    (UNIQUE) and the app shows the error.
