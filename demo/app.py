@@ -1,4 +1,4 @@
-"""GAME_SERVICE web GUI. Run: python3 demo/app.py  → http://localhost:8000"""
+"""PlayLog: web interface for the GAME_SERVICE database. Run: python3 demo/app.py  → http://localhost:8000"""
 import datetime as dt
 import os
 from urllib.parse import urlparse

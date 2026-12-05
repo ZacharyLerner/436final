@@ -1,6 +1,6 @@
-# Demo: GAME_SERVICE web interface
+# Demo: PlayLog
 
-A small web app for the GAME_SERVICE database. Every button runs a real SQL statement, so each
+PlayLog is a small website for the GAME_SERVICE database: a social platform for game reviews. Every button runs a real SQL statement, so each
 change can be checked in MySQL Workbench right away.
 
 ## Requirements
