@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}New user{% endblock %}
+{% block body %}
+<h1>New user</h1>
+<form class="box" method="post">
+  <p class="muted">Creates a row in the USER table and logs you in as the new user. Usernames must be unique.</p>
+  <p><label for="username">Username</label><br><input id="username" name="username" required maxlength="100" value="{{ request.form.username }}"></p>
+  <p><label for="email">Email</label><br><input id="email" name="email" type="email" required maxlength="100" value="{{ request.form.email }}"></p>
+  <button>Create user</button>
+</form>
+{% endblock %}
