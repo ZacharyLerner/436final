@@ -4979,6 +4979,9 @@ SHOW CREATE TABLE REVIEW;                                       -- AUTO_INCREMEN
 -- The changes run in a transaction that is rolled back, so the data stays as loaded.
 -- =====================================================================
 
+
+-- ALL DEMO COMMANDS
+
 -- Login dropdown
 SELECT user_id, username FROM USER ORDER BY username;
 
@@ -5068,3 +5071,72 @@ SELECT COUNT(*) AS leftover_reviews FROM REVIEW WHERE user_id = @new_user;   -- 
 ROLLBACK;
 
 -- Stats page: the views above plus the three analysis queries in PART 2
+
+-- PlayLog demo: every query to run in MySQL Workbench.
+-- Run one at a time: put the cursor on a statement and press Cmd+Return.
+-- Ids: pixelpanda = user 1, speedrun_sam = user 4, Portal 2 = game 3.
+
+USE GAME_SERVICE;
+
+-- =========================== Live demo checks ===========================
+-- Step 1 & 7: who user 1 follows
+SELECT * FROM FOLLOWS WHERE user_id_1 = 1;
+
+-- Step 2, 4, 6: user 1's newest review (posted / edited / deleted in the app)
+SELECT * FROM REVIEW WHERE user_id = 1 ORDER BY review_id DESC LIMIT 1;
+
+-- Step 5: achievements user 1 has unlocked
+SELECT * FROM UNLOCKS WHERE user_id = 1;
+
+-- Step 7: user 1's feed
+SELECT * FROM feed_v WHERE follower_id = 1 ORDER BY review_date DESC;
+
+-- Step 8: constraints (AUTO_INCREMENT, CHECK rating 1-5, UNIQUE (user, game), ON DELETE CASCADE)
+SHOW CREATE TABLE REVIEW;
+
+-- Step 9: after deleting demo_player in the app
+SELECT * FROM USER WHERE username = 'demo_player';                    -- gone
+SELECT * FROM REVIEW WHERE user_id NOT IN (SELECT user_id FROM USER); -- empty: cascade worked
+
+-- =========================== Views ===========================
+SHOW FULL TABLES WHERE Table_type = 'VIEW';
+
+-- Top 10 rated games
+SELECT * FROM game_rating_v WHERE num_reviews > 0
+ORDER BY avg_rating DESC, num_reviews DESC LIMIT 10;
+
+-- Activity per user
+SELECT * FROM user_stats_v ORDER BY num_reviews DESC;
+
+-- =========================== Analysis queries ===========================
+-- Users with more achievements than average (nested subquery, GROUP BY, HAVING)
+SELECT u.username, COUNT(un.achievement_id) AS achievements
+FROM USER u
+JOIN UNLOCKS un ON u.user_id = un.user_id
+GROUP BY u.username
+HAVING COUNT(un.achievement_id) > (
+    SELECT AVG(user_total)
+    FROM (SELECT COUNT(*) AS user_total FROM UNLOCKS GROUP BY user_id) AS totals
+)
+ORDER BY achievements DESC;
+
+-- Highest rated genres (3-table join)
+SELECT ge.name AS genre,
+       COUNT(r.review_id) AS num_reviews,
+       ROUND(AVG(r.rating), 2) AS avg_rating
+FROM GENRE ge
+JOIN BELONGS_TO b ON ge.genre_id = b.genre_id
+JOIN REVIEW r ON b.game_id = r.game_id
+GROUP BY ge.name
+ORDER BY avg_rating DESC;
+
+-- Games per platform (LEFT JOIN keeps platforms with no games)
+SELECT p.name AS platform, COUNT(ao.game_id) AS num_games
+FROM PLATFORM p
+LEFT JOIN AVAILABLE_ON ao ON p.platform_id = ao.platform_id
+GROUP BY p.platform_id, p.name
+ORDER BY num_games DESC, p.name;
+
+-- =========================== Indexes ===========================
+SHOW INDEX FROM GAME;
+SHOW INDEX FROM REVIEW;
