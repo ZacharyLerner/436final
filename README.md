@@ -13,7 +13,7 @@ Game data comes from the RAWG Video Games Database; users and their activity are
 | [`GAME_SERVICE_all.sql`](GAME_SERVICE_all.sql) | All SQL in one file: creates the tables, inserts all data, then the queries, constraints, indexes, views and user privileges (DDL, DML, DCL) |
 | [`demo/`](demo/) | The PlayLog website (Python + Flask), with setup steps and the live demo script |
 | [`Project_Document.pdf`](Project_Document.pdf) | Project document: idea, requirements, ERD, data sources, SQL with sample results, indexes, views, technology, screenshots |
-| [`livedemo.mov`](livedemo.mov) | Recording of the live demo |
+| [`livedemo.mp4`](livedemo.mp4) | Recording of the live demo |
 | [`screenshots/`](screenshots/) | GUI screenshots of each page, with captions in [`CAPTIONS.md`](screenshots/CAPTIONS.md) |
 
 ## Quick start
